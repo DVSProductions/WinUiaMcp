@@ -1,3 +1,4 @@
+using System.Globalization;
 using WinUiaMcp.Core;
 using WinUiaMcp.Uia;
 
@@ -33,11 +34,23 @@ public class FrameworkRuleTests
     [Theory]
     [InlineData("first\nsecond", "first\r\nsecond")] // Qt keeps "\n"
     [InlineData("first\rsecond", "first\r\nsecond")] // WinUI keeps "\r"
-    [InlineData("45,00", "45")]                        // a Qt spin box in German
-    [InlineData("12.5", "12,5")]
+    [InlineData("45.00", "45")]                        // a Qt spin box in English
     [InlineData("Model C", "Model C")]
     public void A_value_read_back_another_way_is_the_same(string readBack, string written)
         => Assert.True(Automator.SameValue(readBack, written));
+
+    /// <summary>The app shows numbers in the user's culture, and the server reads them in it: on a German PC
+    /// "45,00" is 45. Run under German on purpose, so the test does not depend on the culture of the machine.</summary>
+    [Theory]
+    [InlineData("45,00", "45")]                        // a Qt spin box in German
+    [InlineData("12.5", "12,5")]
+    public void A_number_in_the_users_culture_is_the_same(string readBack, string written)
+    {
+        var before = CultureInfo.CurrentCulture;
+        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("de-DE");
+        try { Assert.True(Automator.SameValue(readBack, written)); }
+        finally { CultureInfo.CurrentCulture = before; }
+    }
 
     [Theory]
     [InlineData(null, "x")]

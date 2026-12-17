@@ -84,7 +84,8 @@ in CI**: it needs an interactive desktop and the toolchain of every fixture, so 
 a change to the server.
 
 `.github/workflows/release.yml` runs on a tag `v*` (which must equal `<Version>` in
-`WinUiaMcp/WinUiaMcp.csproj`). It publishes the single-file exe for `win-x64` and `win-arm64`
+`WinUiaMcp/WinUiaMcp.csproj`, and `CHANGELOG.md` must have a section `## <version>`: it becomes the
+release's notes). It publishes the single-file exe for `win-x64` and `win-arm64`
 and creates a GitHub release with the two exes (`WinUiaMcp-win-x64.exe`, `WinUiaMcp-win-arm64.exe`) and a
 `SHA256SUMS.txt`. There is no zip: the exe carries the LICENSE and `THIRD-PARTY-NOTICES.txt` inside (embedded
 resources, printed by `--license`). The exes are not signed. The winget manifest template is in
