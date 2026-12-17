@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Configuration</title>
+<link rel="stylesheet" href="fixture.css">
+<script src="fixture.js"></script>
+</head>
+<body>
+<!--
+  The settings dialog of the kind line-of-business apps have: --tabs pages of --per-tab rows, all built up front. As the
+  "settings" scenario's dialog it is a modal host window of its own (title "Configuration"); as the
+  "big" scenario (standalone=1) it is the main window. The "New timer event" dialog is an in-page
+  <dialog> opened with showModal().
+-->
+<div class="tabs" id="settingsTabsHost">
+  <div class="tablist" role="tablist" id="settingsTabs" aria-label="Settings"></div>
+</div>
+<div class="buttons" id="dialogButtons">
+  <button id="okButton" style="width:90px">OK</button>
+  <button id="cancelButton" style="width:90px">Cancel</button>
+</div>
+
+<dialog id="timerDialog" aria-labelledby="timerDialogTitle">
+  <h2 id="timerDialogTitle">New timer event</h2>
+  <div class="row"><span class="label">Event</span>
+    <select class="control" id="eventCombo" aria-label="Event" style="width:200px">
+      <option>Start recording</option><option>Take a snapshot</option>
+    </select></div>
+  <div class="row"><span class="label">Start time</span>
+    <input class="control" type="datetime-local" step="1" id="startPicker" aria-label="Start time"></div>
+  <div class="row"><span class="label">End time</span>
+    <input class="control" type="datetime-local" step="1" id="endPicker" aria-label="End time"></div>
+  <div class="row">
+    <label class="label"><input type="checkbox" id="durationCheck"> Recording duration</label>
+    <input class="control" type="number" id="durationValue" aria-label="Duration" min="1" max="100000" value="10" style="width:80px">
+    <select class="control" id="durationUnit" aria-label="Duration unit" style="width:100px">
+      <option>seconds</option><option>minutes</option><option>hours</option><option>days</option>
+    </select></div>
+  <div class="row">
+    <label class="label"><input type="checkbox" id="repeatCheck"> Repeat any</label>
+    <input class="control" type="number" id="repeatValue" aria-label="Repeat" min="1" max="100000" value="1" style="width:80px">
+    <select class="control" id="repeatUnit" aria-label="Repeat unit" style="width:100px">
+      <option>seconds</option><option>minutes</option><option>hours</option><option selected>days</option><option>weeks</option>
+    </select></div>
+  <div class="buttons">
+    <button id="timerOk" style="width:90px">OK</button>
+    <button id="timerCancel" style="width:90px">Cancel</button>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+const standalone = Fx.params.get('standalone') === '1';
+document.title = standalone ? 'UIA Fixture: big (' + Fx.key + ')' : 'Configuration';
+const PageNames = ['General', 'Measure Area', 'Temperature Profile', 'Alarms', 'Process Interface', 'Snapshots',
+  'Text Export', 'Recording', 'Layout', 'Extended'];
+const TimerPageName = 'Trig. Recording / Snapshots';
+const el = Fx.el;
+const tabs = Math.max(1, Fx.int('tabs', 20));
+const perTab = Fx.int('perTab', 12);
+const timerIndex = Math.min(10, tabs - 1);
+const tablist = document.getElementById('settingsTabs');
+const host = document.getElementById('settingsTabsHost');
+const panels = [];
+const tabButtons = [];
+const now = new Date();
+now.setMilliseconds(0);
+
+function selectPage(i) {
+  tabButtons.forEach((b, j) => {
+    b.setAttribute('aria-selected', String(i === j));
+    b.tabIndex = i === j ? 0 : -1;
+  });
+  panels.forEach((p, j) => { p.hidden = i !== j; });
+}
+
+function genericPage(panel, p, title) {
+  const kinds = ['Option', 'Mode', 'Value', 'Name', 'Time', 'Action'];
+  for (let r = 0; r < perTab; r++) {
+    const kind = r % 6;
+    const labelText = kinds[kind] + ' ' + (r + 1);
+    const id = 'p' + Fx.pad(p) + 'r' + Fx.pad(r);
+    const accessible = labelText + ' (' + title + ')';
+    let c;
+    switch (kind) {
+      case 0:
+        c = el('span', { class: 'control' },
+          el('input', { type: 'checkbox', id: id + 'control', 'aria-label': accessible }),
+          ' Enable ' + labelText.toLowerCase());
+        break;
+      case 1:
+        c = el('select', { class: 'control', id: id + 'control', 'aria-label': accessible, style: 'width:200px' },
+          ['Mode A', 'Mode B', 'Mode C', 'Mode D', 'Mode E'].map(t => el('option', { text: t })));
+        break;
+      case 2:
+        c = el('input', { class: 'control', type: 'number', id: id + 'control', 'aria-label': accessible, min: 0, max: 10000, value: String(r), style: 'width:100px' });
+        break;
+      case 3:
+        c = el('input', { class: 'control', type: 'text', id: id + 'control', 'aria-label': accessible, value: 'Text ' + (r + 1), style: 'width:200px' });
+        break;
+      case 4:
+        c = el('input', { class: 'control', type: 'datetime-local', step: 1, id: id + 'control', 'aria-label': accessible, value: Fx.localValue(now), style: 'width:200px' });
+        break;
+      default:
+        c = el('button', { class: 'control', id: id + 'control', 'aria-label': accessible, style: 'width:120px', onclick: () => Fx.log('apply ' + id) }, 'Apply ' + (r + 1));
+        break;
+    }
+    panel.append(el('div', { class: 'row' }, el('label', { class: 'label', id: id + 'label', for: id + 'control' }, labelText), c));
+  }
+}
+
+const events = el('select', { id: 'timerEvents', size: 10, 'aria-label': 'Timer events', style: 'width:500px;height:200px' });
+
+function timerPage(panel) {
+  panel.append(el('div', { class: 'row' }, el('label', { id: 'timerTitle' }, 'Time controlled recording / snapshotting events')));
+  panel.append(el('div', { style: 'display:flex;gap:12px' }, events,
+    el('div', { style: 'display:flex;flex-direction:column;gap:8px' },
+      el('button', { id: 'addEvent', style: 'width:100px', onclick: openTimerDialog }, 'Add'),
+      el('button', { id: 'removeEvent', style: 'width:100px', onclick: () => { if (events.selectedIndex >= 0) events.remove(events.selectedIndex); } }, 'Remove'),
+      el('button', { id: 'removeAllEvents', style: 'width:100px', onclick: () => { events.replaceChildren(); } }, 'Remove all'))));
+}
+
+for (let p = 0; p < tabs; p++) {
+  const title = p === timerIndex ? TimerPageName : p < PageNames.length ? PageNames[p] : 'Page ' + Fx.pad(p + 1);
+  const pageId = 'page' + Fx.pad(p);
+  const tab = el('button', { role: 'tab', id: pageId + 'tab', 'aria-controls': pageId, onclick: () => selectPage(p) }, title);
+  const panel = el('div', { role: 'tabpanel', id: pageId, class: 'tabpanel', 'aria-labelledby': pageId + 'tab' });
+  if (p === timerIndex) timerPage(panel); else genericPage(panel, p, title);
+  if (standalone && p === 0) Fx.faultControls(panel);
+  tablist.append(tab);
+  host.append(panel);
+  tabButtons.push(tab);
+  panels.push(panel);
+}
+selectPage(0);
+
+/** "id=value" of the first page's controls (labels and buttons left out). */
+function firstPageValues() {
+  const parts = [];
+  for (const c of panels[0].querySelectorAll('input, select')) {
+    let v;
+    if (c.type === 'checkbox') v = c.checked ? 'on' : 'off';
+    else if (c.tagName === 'SELECT') v = c.value;
+    else if (c.type === 'datetime-local') { const d = Fx.parseLocal(c.value); v = d ? Fx.fmt(d) : c.value; }
+    else v = c.value;
+    parts.push(c.id + '=' + v);
+  }
+  return parts.join(';');
+}
+
+function ok() {
+  Fx.log('settings-ok events=' + Array.from(events.options).map(o => o.text).join('|'));
+  Fx.log('settings-values ' + firstPageValues());
+  if (!standalone) Fx.send({ t: 'close', result: 'OK' });
+}
+function cancel() {
+  Fx.log('settings-cancel');
+  if (!standalone) Fx.send({ t: 'close', result: 'Cancel' });
+}
+document.getElementById('okButton').addEventListener('click', ok);
+document.getElementById('cancelButton').addEventListener('click', cancel);
+if (!standalone) {
+  // Enter is OK, Escape is Cancel (while the timer dialog is closed).
+  document.addEventListener('keydown', e => {
+    if (timerDialog.open || e.defaultPrevented) return;
+    if (e.key === 'Enter' && !(e.target instanceof HTMLButtonElement) && !(e.target instanceof HTMLSelectElement)) { e.preventDefault(); ok(); }
+    else if (e.key === 'Escape') { e.preventDefault(); cancel(); }
+  });
+}
+
+// ---- "New timer event"
+const timerDialog = document.getElementById('timerDialog');
+const $ = id => document.getElementById(id);
+
+function openTimerDialog() {
+  const start = new Date();
+  start.setMilliseconds(0);
+  $('eventCombo').selectedIndex = 0;
+  $('startPicker').value = Fx.localValue(start);
+  $('endPicker').value = Fx.localValue(new Date(start.getTime() + 60000));
+  $('durationCheck').checked = false;
+  $('durationValue').value = '10';
+  $('durationUnit').selectedIndex = 0;
+  $('repeatCheck').checked = false;
+  $('repeatValue').value = '1';
+  $('repeatUnit').selectedIndex = 3;
+  Fx.log('timer-dialog-open');
+  timerDialog.returnValue = '';
+  timerDialog.showModal();
+}
+
+const unitSeconds = { seconds: 1, minutes: 60, hours: 3600, days: 86400, weeks: 604800 };
+
+function timerAccept() {
+  const start = Fx.parseLocal($('startPicker').value);
+  const end = Fx.parseLocal($('endPicker').value);
+  const windowSec = start && end ? (end - start) / 1000 : 0;
+  const repeat = Number($('repeatValue').value);
+  if ($('repeatCheck').checked && repeat * unitSeconds[$('repeatUnit').value] > windowSec) {
+    // The dialog's only check, with its message unchanged, as the system message box (the host shows it).
+    Fx.messageBox('Estimated EventTime > Timespan EndTime - StartTime ! Check Repeat Setting', 'Timer event', 'OK');
+    return;
+  }
+  const summary = $('eventCombo').value + '; ' + (start ? Fx.fmt(start) : '') + ' to ' + (end ? Fx.fmt(end) : '') +
+    '; duration ' + ($('durationCheck').checked ? $('durationValue').value + ' ' + $('durationUnit').value : 'none') +
+    '; repeat ' + ($('repeatCheck').checked ? $('repeatValue').value + ' ' + $('repeatUnit').value : 'none');
+  events.append(el('option', { text: summary }));
+  Fx.log('timer-ok ' + summary);
+  timerDialog.close('ok');
+}
+
+$('timerOk').addEventListener('click', timerAccept);
+$('timerCancel').addEventListener('click', () => timerDialog.close('cancel'));
+timerDialog.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !(e.target instanceof HTMLButtonElement) && !(e.target instanceof HTMLSelectElement)) { e.preventDefault(); timerAccept(); }
+});
+// Escape and Cancel close it without "ok": the app logs timer-cancel.
+timerDialog.addEventListener('close', () => { if (timerDialog.returnValue !== 'ok') Fx.log('timer-cancel'); });
+
+Fx.ready();
+</script>
+</body>
+</html>

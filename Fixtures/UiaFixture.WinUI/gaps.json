@@ -1,0 +1,20 @@
+[
+  { "id": "winui-rich-edit-no-value", "scenario": "controls-text", "step": "set rich text",
+    "why": "A WinUI 3 RichEditBox offers UIA only the TextPattern (read-only): no ValuePattern, and no window of its own for an edit message (measured: patterns {Text}; LegacyIAccessible.SetValue is not implemented). Only typing would write it." },
+  { "id": "winui-rich-edit-no-value", "scenario": "controls-text", "step": "app has the rich text",
+    "why": "A WinUI 3 RichEditBox offers UIA only the TextPattern (read-only): no ValuePattern, and no window of its own for an edit message (measured: patterns {Text}; LegacyIAccessible.SetValue is not implemented). Only typing would write it." },
+  { "id": "winui-no-list-columns", "scenario": "controls-lists", "step": "read a cell of row 150",
+    "why": "WinUI 3 has no list view with columns: the columns are an item template inside a ListView, so UIA shows no table (no Grid or Table pattern, no header items); a row is a ListItem with Text children." },
+  { "id": "winui-tree-check-is-selection", "scenario": "controls-lists", "step": "app has the child",
+    "why": "A WinUI 3 TreeView shows check boxes only in multiple selection mode, where the checked nodes are its selection: UIA's SelectionItem.Select on a node ticks it (the app logs checkTree.checked=Lazy item 2=True). There is no single selected node besides the ticks; the fixture's selection is the node last invoked (UIA Invoke, ItemInvoked)." },
+  { "id": "winui-click-in-invoke", "scenario": "controls-windows", "step": "answer No",
+    "why": "WinUI 3 runs a button's Click inside the UIA Invoke call; a click that opens a native dialog (MessageBoxW) keeps that call open, and the app answers no UIA call until the dialog closes, not even on the dialog. The button has no window for BM_CLICK, and a posted WM_LBUTTONDOWN/UP to its InputSiteWindowClass reaches nothing: WinUI takes pointer messages, which cannot be posted (measured 2026-12-15). WinUI apps mostly use ContentDialog, which does not block." },
+  { "id": "winui-click-in-invoke", "scenario": "controls-windows", "step": "app has the answer",
+    "why": "WinUI 3 runs a button's Click inside the UIA Invoke call (see answer No): the message box stays open." },
+  { "id": "winui-no-date-time-picker", "scenario": "controls-dates", "step": "app has date and time",
+    "why": "WinUI 3 has no date-and-time picker: the date is a CalendarDatePicker (the contract's id) and the time a TimePicker beside it, so one value set on the date picker cannot carry the time." },
+  { "id": "winui-no-date-time-picker", "scenario": "dialog-opened-by-app", "step": "app has the date",
+    "why": "WinUI 3 has no date-and-time picker: the date is a CalendarDatePicker (the contract's id) and the time a TimePicker beside it, so one value set on the date picker cannot carry the time." },
+  { "id": "winui-no-date-time-picker", "scenario": "nested-modal-timer-event", "step": "app has the event",
+    "why": "WinUI 3 has no date-and-time picker: the start and end dates are CalendarDatePickers (startPicker, endPicker) and their times TimePickers beside them (startTime, endTime), so the values set on the date pickers cannot carry 18:00 and 18:05." }
+]

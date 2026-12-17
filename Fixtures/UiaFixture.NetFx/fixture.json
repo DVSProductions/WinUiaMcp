@@ -1,0 +1,9 @@
+{
+  "key": "netfx-x86",
+  "title": "WinForms on .NET Framework 4.8, 32-bit",
+  "command": "bin/{Configuration}/net48/UiaFixture.NetFx.exe",
+  "scenarios": ["settings", "big", "huge", "controls"],
+  "options": ["--tabs", "--per-tab", "--auto-open", "--busy", "--slow-ms", "--hang-ms", "--throw", "--cycle", "--churn-ms", "--items", "--minimized", "--cloaked", "--desktop"],
+  "order": 10,
+  "build": "dotnet build WinUiaMcp.slnx -c Release"
+}

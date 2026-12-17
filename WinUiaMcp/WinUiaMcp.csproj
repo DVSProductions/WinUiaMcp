@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>WinUiaMcp</AssemblyName>
+    <RootNamespace>WinUiaMcp</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <Version>0.1.0</Version>
+    <Product>WinUiaMcp</Product>
+    <Description>A local MCP server that lets AI agents operate native Windows UI (file dialogs, message boxes, Win32, WinForms, WPF and more) through UI Automation, without real mouse or keyboard input and without changing focus.</Description>
+    <Authors>Valentino Saitz</Authors>
+    <Copyright>Copyright (c) 2026 Valentino Saitz</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <!-- Placeholder: set to the real repository URL at the first push. -->
+    <RepositoryUrl>https://github.com/DVSProductions/WinUiaMcp</RepositoryUrl>
+    <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol" Version="2.2.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.12" />
+    <PackageReference Include="Interop.UIAutomationClient" Version="10.19041.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- MIT requires the notice in every copy, and the exe bundles the .NET runtime and NuGet packages: the license option of the exe prints both. -->
+    <EmbeddedResource Include="..\LICENSE" LogicalName="LICENSE" />
+    <EmbeddedResource Include="..\THIRD-PARTY-NOTICES.txt" LogicalName="THIRD-PARTY-NOTICES.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="WinUiaMcp.Tests" />
+  </ItemGroup>
+</Project>

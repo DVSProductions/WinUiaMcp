@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The fixture app built for .NET Framework 4.5, 32-bit. An app built
+       for a framework before 4.7.1 keeps WinForms' legacy accessibility (no UIA items for a drop-down
+       list, a spin box whose outer element ignores a value, date pickers without ValuePattern). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net45</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>UiaFixture.NetFx45</AssemblyName>
+    <RootNamespace>UiaFixture</RootNamespace>
+    <DefineConstants>$(DefineConstants);NETFX;NETFX45</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\*.cs" />
+  </ItemGroup>
+</Project>

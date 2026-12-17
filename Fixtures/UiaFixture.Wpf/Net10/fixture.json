@@ -1,0 +1,11 @@
+{
+  "key": "wpf-net10",
+  "title": "WPF on .NET 10, 64-bit",
+  "command": "bin/{Configuration}/net10.0-windows/UiaFixture.Wpf.exe",
+  "args": [],
+  "scenarios": ["settings", "big", "huge", "controls"],
+  "options": ["--tabs", "--per-tab", "--auto-open", "--busy", "--slow-ms", "--hang-ms", "--throw", "--cycle", "--churn-ms", "--items", "--minimized", "--cloaked", "--desktop"],
+  "ids": {},
+  "order": 20,
+  "build": "dotnet build Fixtures/UiaFixture.Wpf/Net10 -c Release"
+}

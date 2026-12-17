@@ -1,0 +1,6 @@
+[
+  { "id": "qt-no-list-item-rows", "scenario": "controls-lists", "step": "tick a row's check box",
+    "why": "Qt has no list view with columns whose rows are list items: the details list is a QTreeWidget, its rows are TreeItems (cells), so a selector with control_type ListItem cannot match." },
+  { "id": "qt-no-list-item-rows", "scenario": "controls-lists", "step": "app has it ticked",
+    "why": "Follows from the step before: no ListItem row was ticked (Qt's details list rows are TreeItems)." }
+]

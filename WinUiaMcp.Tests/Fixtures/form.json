@@ -1,0 +1,214 @@
+{
+  "controlType": "Window",
+  "name": "UIA TestApp (form)",
+  "className": "WindowsForms10.Window.8.app.0.2360855_r3_ad1",
+  "frameworkId": "WinForm",
+  "nativeWindowHandle": 3474232,
+  "isEnabled": true,
+  "isOffscreen": false,
+  "patterns": [
+    "Window",
+    "LegacyIAccessible"
+  ],
+  "isModal": false,
+  "omittedChildren": 0,
+  "children": [
+    {
+      "controlType": "Edit",
+      "name": "Name",
+      "automationId": "nameBox",
+      "className": "WindowsForms10.Edit.app.0.2360855_r3_ad1",
+      "frameworkId": "WinForm",
+      "nativeWindowHandle": 2556696,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Value",
+        "Text",
+        "LegacyIAccessible"
+      ],
+      "value": "",
+      "isReadOnly": false,
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "CheckBox",
+      "name": "Enable alarms",
+      "automationId": "enableBox",
+      "className": "WindowsForms10.Button.app.0.2360855_r3_ad1",
+      "frameworkId": "WinForm",
+      "nativeWindowHandle": 3343206,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Invoke",
+        "Toggle",
+        "LegacyIAccessible"
+      ],
+      "toggleState": "Off",
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "ComboBox",
+      "name": "Palette",
+      "automationId": "paletteBox",
+      "className": "WindowsForms10.ComboBox.app.0.2360855_r3_ad1",
+      "frameworkId": "WinForm",
+      "nativeWindowHandle": 2556516,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Invoke",
+        "Value",
+        "ExpandCollapse",
+        "LegacyIAccessible"
+      ],
+      "value": "Iron",
+      "isReadOnly": false,
+      "expandCollapseState": "Collapsed",
+      "omittedChildren": 0,
+      "children": [
+        {
+          "controlType": "Text",
+          "name": "Palette",
+          "frameworkId": "WinForm",
+          "nativeWindowHandle": 0,
+          "isEnabled": true,
+          "isOffscreen": false,
+          "patterns": [
+            "LegacyIAccessible"
+          ],
+          "omittedChildren": 0,
+          "children": []
+        },
+        {
+          "controlType": "Button",
+          "name": "Öffnen",
+          "frameworkId": "WinForm",
+          "nativeWindowHandle": 0,
+          "isEnabled": true,
+          "isOffscreen": false,
+          "patterns": [
+            "Invoke",
+            "LegacyIAccessible"
+          ],
+          "omittedChildren": 0,
+          "children": []
+        }
+      ]
+    },
+    {
+      "controlType": "List",
+      "name": "Unit",
+      "automationId": "unitList",
+      "className": "WindowsForms10.ListBox.app.0.2360855_r3_ad1",
+      "frameworkId": "WinForm",
+      "nativeWindowHandle": 2753344,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Selection",
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": [
+        {
+          "controlType": "ListItem",
+          "name": "Celsius",
+          "frameworkId": "WinForm",
+          "nativeWindowHandle": 0,
+          "isEnabled": true,
+          "isOffscreen": false,
+          "patterns": [
+            "Invoke",
+            "SelectionItem",
+            "LegacyIAccessible"
+          ],
+          "isSelected": false,
+          "omittedChildren": 0,
+          "children": []
+        },
+        {
+          "controlType": "ListItem",
+          "name": "Fahrenheit",
+          "frameworkId": "WinForm",
+          "nativeWindowHandle": 0,
+          "isEnabled": true,
+          "isOffscreen": false,
+          "patterns": [
+            "Invoke",
+            "SelectionItem",
+            "LegacyIAccessible"
+          ],
+          "isSelected": false,
+          "omittedChildren": 0,
+          "children": []
+        },
+        {
+          "controlType": "ListItem",
+          "name": "Kelvin",
+          "frameworkId": "WinForm",
+          "nativeWindowHandle": 0,
+          "isEnabled": true,
+          "isOffscreen": false,
+          "patterns": [
+            "Invoke",
+            "SelectionItem",
+            "LegacyIAccessible"
+          ],
+          "isSelected": false,
+          "omittedChildren": 0,
+          "children": []
+        }
+      ]
+    },
+    {
+      "controlType": "Button",
+      "name": "Apply",
+      "automationId": "applyButton",
+      "className": "WindowsForms10.Button.app.0.2360855_r3_ad1",
+      "frameworkId": "WinForm",
+      "nativeWindowHandle": 2622194,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Invoke",
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "Text",
+      "name": "Not applied",
+      "automationId": "statusLabel",
+      "className": "WindowsForms10.Static.app.0.2360855_r3_ad1",
+      "frameworkId": "WinForm",
+      "nativeWindowHandle": 2425710,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "TitleBar",
+      "automationId": "TitleBar",
+      "nativeWindowHandle": 0,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Value",
+        "LegacyIAccessible"
+      ],
+      "value": "UIA TestApp (form)",
+      "isReadOnly": false,
+      "omittedChildren": 0,
+      "children": []
+    }
+  ]
+}

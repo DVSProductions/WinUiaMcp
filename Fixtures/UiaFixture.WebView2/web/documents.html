@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Documents</title>
+<link rel="stylesheet" href="fixture.css">
+<script src="fixture.js"></script>
+<style>
+  #docs { display: flex; gap: 10px; padding: 10px; flex: 1; }
+  .doc { display: flex; flex-direction: column; border: 1px solid #999; background: #fff; width: 280px; height: 160px; }
+  .doc h2 { font-size: 13px; margin: 0; padding: 3px 6px; background: #dde6f0; }
+  .doc textarea { flex: 1; border: none; resize: none; }
+</style>
+</head>
+<body>
+<!-- "MDI" in a web UI: one window holding two documents, each a region with its own text. -->
+<div id="docs"></div>
+<script>
+'use strict';
+const docs = document.getElementById('docs');
+for (let n = 1; n <= 2; n++) {
+  const text = Fx.el('textarea', { id: 'documentText' + n, 'aria-label': 'Document text' });
+  text.value = 'Document ' + n;
+  text.addEventListener('input', () => Fx.changed('document' + n, text.value));
+  text.addEventListener('focus', () => Fx.changed('mdiActive', 'Document ' + n));
+  docs.append(Fx.el('section', { class: 'doc', id: 'document' + n, 'aria-labelledby': 'document' + n + 'Title' },
+    Fx.el('h2', { id: 'document' + n + 'Title' }, 'Document ' + n), text));
+}
+Fx.ready();
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+# WebView2's user data folder (it lives in the build output, next to the exe).
+WebView2Data/

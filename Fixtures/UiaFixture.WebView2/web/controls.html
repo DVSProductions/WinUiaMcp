@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UIA Fixture: controls</title>
+<link rel="stylesheet" href="fixture.css">
+<script src="fixture.js"></script>
+<style>
+  .menubar { border-bottom: none; }
+  #detailsScroll { width: 520px; height: 260px; }
+  #iconView { width: 520px; height: 260px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; padding: 6px; }
+  #iconView [role=option] { width: 76px; height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #iconView .icon { width: 20px; height: 20px; border-radius: 4px; background: #4a7fb5; }
+  #virtualView { width: 520px; height: 300px; position: relative; }
+  #virtualView .vhead { position: sticky; top: 0; display: flex; background: #eee; z-index: 1; }
+  #virtualView .vrow { position: absolute; left: 0; right: 0; height: 22px; display: flex; }
+  #virtualView .vrow[aria-selected=true] { background: #cce4f7; }
+  #virtualView .vcell, #virtualView .vhead > div { width: 160px; padding: 2px 6px; white-space: nowrap; }
+  #checkTree { width: 520px; height: 300px; }
+  .lists { display: grid; grid-template-columns: 533px 520px; gap: 12px; }
+  #gridScroll { flex: 1; min-height: 0; }
+  #grid th { cursor: pointer; }
+  #grid th[aria-sort=ascending]::after { content: " \25B2"; }
+  #grid th[aria-sort=descending]::after { content: " \25BC"; }
+  #grid input[type=text] { width: 90px; }
+  #properties td, #properties th { padding: 2px 6px; }
+  #properties .category { background: #e8e8e8; font-weight: 600; }
+  #scrollPanel { position: relative; width: 420px; height: 220px; }
+  #scrollPanel button { position: absolute; left: 8px; width: 160px; }
+  #ownerDrawnList { width: 160px; height: 70px; }
+  #ownerDrawnList .swatch { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+  #contextTarget { width: 200px; height: 60px; border: 1px solid #999; background: #f5f5f5; }
+  #calendar caption { font-weight: 600; padding: 2px; }
+  #calendar td, #calendar th { text-align: center; width: 30px; cursor: default; }
+  #calendar td[aria-selected=true] { background: #0078d7; color: #fff; }
+  .panel-rows .row > .control { width: auto; }
+</style>
+</head>
+<body>
+<div class="menubar" role="menubar" id="mainMenu" aria-label="Main menu">
+  <div class="menu-host">
+    <button role="menuitem" id="fileMenu" aria-haspopup="menu" aria-expanded="false">File</button>
+    <div role="menu" id="fileMenuItems" aria-label="File" hidden>
+      <button role="menuitem" id="menuNew">New</button>
+      <button role="menuitem" id="menuOpen">Open project...</button>
+      <div class="menu-host">
+        <button role="menuitem" id="menuRecent" aria-haspopup="menu" aria-expanded="false">Recent</button>
+        <div role="menu" id="recentItems" aria-label="Recent" hidden>
+          <button role="menuitem" id="recentA">project-a.cfg</button>
+          <button role="menuitem" id="recentB">project-b.cfg</button>
+        </div>
+      </div>
+      <hr role="separator">
+      <button role="menuitem" id="menuExit">Exit</button>
+    </div>
+  </div>
+  <div class="menu-host">
+    <button role="menuitem" id="viewMenu" aria-haspopup="menu" aria-expanded="false">View</button>
+    <div role="menu" id="viewMenuItems" aria-label="View" hidden>
+      <button role="menuitemcheckbox" id="menuGrid" aria-checked="false">Show grid</button>
+      <div class="menu-host">
+        <button role="menuitem" id="menuZoom" aria-haspopup="menu" aria-expanded="false">Zoom</button>
+        <div role="menu" id="zoomItems" aria-label="Zoom" hidden>
+          <button role="menuitem" id="zoom50">50 %</button>
+          <button role="menuitem" id="zoom100">100 %</button>
+          <button role="menuitem" id="zoom200">200 %</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toolbar" role="toolbar" id="mainTools" aria-label="Tools">
+  <button id="toolRefresh">Refresh</button>
+  <button id="toolPin" aria-pressed="false">Pin</button>
+  <span class="sep" role="separator"></span>
+  <div class="menu-host">
+    <button id="toolExport" aria-haspopup="menu" aria-expanded="false">Export<span aria-hidden="true"> &#9662;</span></button>
+    <div role="menu" id="exportItems" aria-label="Export" hidden>
+      <button role="menuitem" id="exportCsv">CSV</button>
+      <button role="menuitem" id="exportTiff">TIFF</button>
+    </div>
+  </div>
+  <!-- A split button: HTML has none, so it is the button and its arrow side by side, as web apps build it. -->
+  <div class="menu-host" style="display:flex">
+    <button id="toolRecord">Record</button>
+    <button id="toolRecordArrow" aria-label="Record options" aria-haspopup="menu" aria-expanded="false" style="padding:2px 3px">&#9662;</button>
+    <div role="menu" id="recordItems" aria-label="Record" hidden style="top:100%">
+      <button role="menuitem" id="record10">Record 10 s</button>
+      <button role="menuitem" id="record60">Record 60 s</button>
+    </div>
+  </div>
+  <span class="sep" role="separator"></span>
+  <select id="toolPalette" aria-label="Palette"><option>Iron</option><option>Rainbow</option><option>Gray</option></select>
+  <input type="search" id="toolSearch" aria-label="Search" style="width:140px">
+</div>
+<div class="tabs" id="kindsHost">
+  <div class="tablist" role="tablist" id="kinds" aria-label="Kinds"></div>
+</div>
+<div class="statusbar" id="statusBar" role="status" aria-live="off">
+  <output id="statusText" style="flex:1">Ready</output>
+  <progress id="statusProgress" value="40" max="100" style="width:120px"></progress>
+</div>
+
+<dialog id="openProjectDialog" aria-labelledby="openProjectTitle">
+  <h2 id="openProjectTitle">Open project</h2>
+  <input type="text" id="projectName" aria-label="Project name" value="default.cfg" style="width:290px">
+  <div class="buttons">
+    <button id="projectOk" style="width:80px">OK</button>
+    <button id="projectCancel" style="width:80px">Cancel</button>
+  </div>
+</dialog>
+
+<script src="controls.js"></script>
+</body>
+</html>

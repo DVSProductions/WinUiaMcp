@@ -1,0 +1,16 @@
+[
+  { "id": "no-rich-text-box", "scenario": "controls-text", "step": "set rich text",
+    "why": "Avalonia (without the commercial Accelerate packages) has no editable rich text box: the rich text is a read-only SelectableTextBlock with a bold run. It has no ValuePattern, and its text cannot be changed by anyone." },
+  { "id": "no-rich-text-box", "scenario": "controls-text", "step": "app has the rich text",
+    "why": "Avalonia (without the commercial Accelerate packages) has no editable rich text box: the rich text is a read-only SelectableTextBlock with a bold run." },
+  { "id": "datagrid-checkbox-display", "scenario": "controls-grid", "step": "tick it",
+    "why": "Avalonia's DataGridCheckBoxColumn shows a disabled check box until its cell is in edit mode, and a DataGrid cell offers UIA no pattern to begin an edit (only a click or a key does)." },
+  { "id": "datagrid-checkbox-display", "scenario": "controls-grid", "step": "app has it ticked",
+    "why": "Avalonia's DataGridCheckBoxColumn shows a disabled check box until its cell is in edit mode (see tick it)." },
+  { "id": "datagrid-text-cell", "scenario": "controls-grid", "step": "edit it",
+    "why": "An Avalonia DataGrid text cell is a TextBlock until it is in edit mode; the cell offers UIA neither ValuePattern nor a pattern to begin an edit (only a click or a key does)." },
+  { "id": "datagrid-text-cell", "scenario": "controls-grid", "step": "app has the value",
+    "why": "An Avalonia DataGrid text cell cannot be edited through UIA (see edit it)." },
+  { "id": "datagrid-header-no-invoke", "scenario": "controls-grid", "step": "app sorted",
+    "why": "Avalonia's DataGrid column headers are HeaderItems without InvokePattern; their MSAA default action is taken without sorting (measured 2026-12-15: the press answers invoked, the app logs no sort). Sorting takes a click on the header." }
+]

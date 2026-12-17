@@ -1,0 +1,17 @@
+{
+  "key": "avalonia12",
+  "title": "Avalonia 12.2 on .NET 10, 64-bit (Fluent theme)",
+  "command": "bin/{Configuration}/net10.0/UiaFixture.Avalonia.exe",
+  "args": [],
+  "scenarios": ["settings", "big", "huge", "controls"],
+  "options": ["--tabs", "--per-tab", "--auto-open", "--busy", "--slow-ms", "--hang-ms", "--throw", "--cycle", "--churn-ms", "--items", "--minimized", "--cloaked", "--desktop"],
+  "ids": {
+    "706": "colorRed",
+    "707": "colorGreen",
+    "708": "colorBlue",
+    "1": "colorOk",
+    "7": "No"
+  },
+  "order": 30,
+  "build": "dotnet build Fixtures/UiaFixture.Avalonia -c Release"
+}

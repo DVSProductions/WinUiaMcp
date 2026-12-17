@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Scenario tests: the real server, over stdio, against the fixture apps in Fixtures/. They need
+       an interactive desktop and open windows on it, so they are a project of their own; the unit
+       and guard tests in WinUiaMcp.Tests stay desktop-free. Run them in Release while a client holds
+       the Debug server: dotnet test -c Release -project WinUiaMcp.Scenarios -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.1" />
+    <PackageReference Include="ModelContextProtocol" Version="2.2.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <AssemblyMetadata Include="Configuration" Value="$(Configuration)" />
+    <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Built first, never referenced: the tests start these executables. -->
+    <ProjectReference Include="..\WinUiaMcp\WinUiaMcp.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\Fixtures\UiaFixture.NetFx\UiaFixture.NetFx.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+    <ProjectReference Include="..\Fixtures\UiaFixture.NetFx45\UiaFixture.NetFx45.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+    <ProjectReference Include="..\Fixtures\UiaFixture.Net\UiaFixture.Net.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

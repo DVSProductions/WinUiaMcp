@@ -1,0 +1,15 @@
+{
+  "key": "java-swing",
+  "title": "Java Swing on JDK 21, 64-bit (Java Access Bridge on for this JVM)",
+  "command": "{java}",
+  "args": [
+    "-Djavax.accessibility.assistive_technologies=com.sun.java.accessibility.AccessBridge",
+    "-cp", "{Folder}/out",
+    "uiafixture.Main"
+  ],
+  "scenarios": ["settings", "big", "huge", "controls"],
+  "options": ["--tabs", "--per-tab", "--auto-open", "--busy", "--slow-ms", "--hang-ms", "--throw", "--cycle", "--churn-ms", "--items", "--minimized"],
+  "ids": {},
+  "order": 80,
+  "build": "pwsh Fixtures/UiaFixture.Swing/build.ps1"
+}

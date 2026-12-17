@@ -1,0 +1,84 @@
+{
+  "controlType": "Window",
+  "name": "Open test file",
+  "className": "#32770",
+  "frameworkId": "Win32",
+  "nativeWindowHandle": 459648,
+  "isEnabled": true,
+  "isOffscreen": false,
+  "patterns": [
+    "Window",
+    "LegacyIAccessible"
+  ],
+  "isModal": true,
+  "omittedChildren": 0,
+  "children": [
+    {
+      "controlType": "Image",
+      "name": "MainInstructionIcon",
+      "automationId": "MainIcon",
+      "className": "Element",
+      "frameworkId": "DirectUI",
+      "nativeWindowHandle": 0,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Value",
+        "LegacyIAccessible"
+      ],
+      "value": "",
+      "isReadOnly": true,
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "Text",
+      "name": "does-not-exist.txt\r\nDatei wurde nicht gefunden.\r\nÜberprüfen Sie den Dateinamen und wiederholen Sie den Vorgang.",
+      "automationId": "ContentText",
+      "className": "Element",
+      "frameworkId": "DirectUI",
+      "nativeWindowHandle": 0,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Value",
+        "LegacyIAccessible"
+      ],
+      "value": "",
+      "isReadOnly": true,
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "Button",
+      "name": "OK",
+      "automationId": "CommandButton_1",
+      "className": "CCPushButton",
+      "frameworkId": "DirectUI",
+      "nativeWindowHandle": 524378,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Invoke",
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "TitleBar",
+      "automationId": "TitleBar",
+      "nativeWindowHandle": 0,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Value",
+        "LegacyIAccessible"
+      ],
+      "value": "Open test file",
+      "isReadOnly": false,
+      "omittedChildren": 0,
+      "children": []
+    }
+  ]
+}

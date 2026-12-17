@@ -1,0 +1,1354 @@
+{
+  "controlType": "Window",
+  "name": "Open test file",
+  "className": "#32770",
+  "frameworkId": "Win32",
+  "nativeWindowHandle": 2032492,
+  "isEnabled": true,
+  "isOffscreen": false,
+  "patterns": [
+    "Window",
+    "LegacyIAccessible"
+  ],
+  "isModal": true,
+  "omittedChildren": 0,
+  "children": [
+    {
+      "controlType": "Pane",
+      "className": "DUIViewWndClassName",
+      "frameworkId": "Win32",
+      "nativeWindowHandle": 1114654,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": [
+        {
+          "controlType": "ToolBar",
+          "name": "Befehlsmodul",
+          "automationId": "FolderBandModuleInner",
+          "className": "FolderBandModuleInner",
+          "frameworkId": "DirectUI",
+          "nativeWindowHandle": 0,
+          "isEnabled": true,
+          "isOffscreen": false,
+          "patterns": [
+            "Value",
+            "LegacyIAccessible"
+          ],
+          "value": "",
+          "isReadOnly": true,
+          "omittedChildren": 0,
+          "children": [
+            {
+              "controlType": "Button",
+              "name": "&Hilfe",
+              "automationId": "HelpButton",
+              "className": "Button3d",
+              "frameworkId": "DirectUI",
+              "nativeWindowHandle": 0,
+              "isEnabled": true,
+              "isOffscreen": false,
+              "patterns": [
+                "Invoke",
+                "Value",
+                "LegacyIAccessible"
+              ],
+              "value": "",
+              "isReadOnly": true,
+              "omittedChildren": 0,
+              "children": []
+            },
+            {
+              "controlType": "CheckBox",
+              "name": "Vorschaufenster",
+              "automationId": "PreviewButton",
+              "className": "Button3d",
+              "frameworkId": "DirectUI",
+              "nativeWindowHandle": 0,
+              "isEnabled": true,
+              "isOffscreen": false,
+              "patterns": [
+                "Value",
+                "Toggle",
+                "LegacyIAccessible"
+              ],
+              "value": "",
+              "isReadOnly": true,
+              "toggleState": "Off",
+              "omittedChildren": 0,
+              "children": []
+            },
+            {
+              "controlType": "SplitButton",
+              "name": "Details",
+              "automationId": "ViewControl",
+              "className": "ViewControl",
+              "frameworkId": "DirectUI",
+              "nativeWindowHandle": 0,
+              "isEnabled": true,
+              "isOffscreen": false,
+              "patterns": [
+                "Invoke",
+                "Value",
+                "LegacyIAccessible"
+              ],
+              "value": "",
+              "isReadOnly": true,
+              "omittedChildren": 0,
+              "children": [
+                {
+                  "controlType": "Button",
+                  "name": "Schieberegler anzeigen",
+                  "automationId": "SplitMenuButton",
+                  "className": "Button3d",
+                  "frameworkId": "DirectUI",
+                  "nativeWindowHandle": 0,
+                  "isEnabled": true,
+                  "isOffscreen": false,
+                  "patterns": [
+                    "Invoke",
+                    "Value",
+                    "LegacyIAccessible"
+                  ],
+                  "value": "",
+                  "isReadOnly": true,
+                  "omittedChildren": 0,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "controlType": "Button",
+              "name": "Organisieren",
+              "automationId": "{7DDC1264-7E4D-4F74-BBC0-D191987C8D0F}",
+              "className": "AJOSplitButton",
+              "frameworkId": "DirectUI",
+              "nativeWindowHandle": 0,
+              "isEnabled": true,
+              "isOffscreen": false,
+              "patterns": [
+                "Invoke",
+                "Value",
+                "LegacyIAccessible"
+              ],
+              "value": "",
+              "isReadOnly": true,
+              "omittedChildren": 0,
+              "children": []
+            },
+            {
+              "controlType": "Button",
+              "name": "Neuer Ordner",
+              "automationId": "{E44616AD-6DF1-4B94-85A4-E465AE8A19DB}",
+              "className": "AJOSplitButton",
+              "frameworkId": "DirectUI",
+              "nativeWindowHandle": 0,
+              "isEnabled": true,
+              "isOffscreen": false,
+              "patterns": [
+                "Invoke",
+                "Value",
+                "LegacyIAccessible"
+              ],
+              "value": "",
+              "isReadOnly": true,
+              "omittedChildren": 0,
+              "children": []
+            }
+          ]
+        },
+        {
+          "controlType": "Pane",
+          "name": "Steuerelementhost",
+          "automationId": "ProperTreeHost",
+          "className": "ProperTreeHost",
+          "frameworkId": "DirectUI",
+          "nativeWindowHandle": 2032330,
+          "isEnabled": true,
+          "isOffscreen": false,
+          "patterns": [
+            "LegacyIAccessible"
+          ],
+          "omittedChildren": 0,
+          "children": [
+            {
+              "controlType": "Tree",
+              "name": "Navigationsbereich",
+              "automationId": "100",
+              "className": "SysTreeView32",
+              "frameworkId": "Win32",
+              "nativeWindowHandle": 2163410,
+              "isEnabled": true,
+              "isOffscreen": false,
+              "patterns": [
+                "Selection",
+                "LegacyIAccessible"
+              ],
+              "omittedChildren": 0,
+              "children": [
+                {
+                  "controlType": "ScrollBar",
+                  "name": "Vertikale Bildlaufleiste",
+                  "automationId": "NonClientVerticalScrollBar",
+                  "nativeWindowHandle": 0,
+                  "isEnabled": true,
+                  "isOffscreen": false,
+                  "patterns": [
+                    "LegacyIAccessible"
+                  ],
+                  "omittedChildren": 0,
+                  "children": []
+                },
+                {
+                  "controlType": "TreeItem",
+                  "name": "Desktop",
+                  "frameworkId": "Win32",
+                  "nativeWindowHandle": 0,
+                  "isEnabled": true,
+                  "isOffscreen": false,
+                  "patterns": [
+                    "Value",
+                    "SelectionItem",
+                    "ExpandCollapse",
+                    "LegacyIAccessible"
+                  ],
+                  "value": "Desktop",
+                  "isReadOnly": false,
+                  "expandCollapseState": "Expanded",
+                  "isSelected": false,
+                  "omittedChildren": 0,
+                  "children": [
+                    {
+                      "controlType": "TreeItem",
+                      "name": "Start",
+                      "frameworkId": "Win32",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": true,
+                      "patterns": [
+                        "Value",
+                        "SelectionItem",
+                        "ExpandCollapse",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "Start",
+                      "isReadOnly": false,
+                      "expandCollapseState": "Collapsed",
+                      "isSelected": false,
+                      "omittedChildren": 0,
+                      "children": []
+                    },
+                    {
+                      "controlType": "TreeItem",
+                      "name": "Katalog",
+                      "frameworkId": "Win32",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": true,
+                      "patterns": [
+                        "Value",
+                        "SelectionItem",
+                        "ExpandCollapse",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "Katalog",
+                      "isReadOnly": false,
+                      "expandCollapseState": "Collapsed",
+                      "isSelected": false,
+                      "omittedChildren": 0,
+                      "children": []
+                    },
+                    {
+                      "controlType": "TreeItem",
+                      "name": "Beginn des Schnellzugriffs - Desktop (angeheftet)",
+                      "frameworkId": "Win32",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": true,
+                      "patterns": [
+                        "Value",
+                        "SelectionItem",
+                        "ExpandCollapse",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "Beginn des Schnellzugriffs - Desktop (angeheftet)",
+                      "isReadOnly": false,
+                      "expandCollapseState": "Collapsed",
+                      "isSelected": false,
+                      "omittedChildren": 0,
+                      "children": []
+                    },
+                    {
+                      "controlType": "TreeItem",
+                      "name": "Downloads (angeheftet)",
+                      "frameworkId": "Win32",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": true,
+                      "patterns": [
+                        "Value",
+                        "SelectionItem",
+                        "ExpandCollapse",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "Downloads (angeheftet)",
+                      "isReadOnly": false,
+                      "expandCollapseState": "Collapsed",
+                      "isSelected": false,
+                      "omittedChildren": 0,
+                      "children": []
+                    },
+                    {
+                      "controlType": "TreeItem",
+                      "name": "Dokumente (angeheftet)",
+                      "frameworkId": "Win32",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Value",
+                        "SelectionItem",
+                        "ExpandCollapse",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "Dokumente (angeheftet)",
+                      "isReadOnly": false,
+                      "expandCollapseState": "LeafNode",
+                      "isSelected": false,
+                      "omittedChildren": 0,
+                      "children": []
+                    },
+                    {
+                      "controlType": "TreeItem",
+                      "name": "Bilder (angeheftet)",
+                      "frameworkId": "Win32",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Value",
+                        "SelectionItem",
+                        "ExpandCollapse",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "Bilder (angeheftet)",
+                      "isReadOnly": false,
+                      "expandCollapseState": "LeafNode",
+                      "isSelected": false,
+                      "omittedChildren": 0,
+                      "children": []
+                    },
+                    {
+                      "controlType": "TreeItem",
+                      "name": "Musik (angeheftet)",
+                      "frameworkId": "Win32",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Value",
+                        "SelectionItem",
+                        "ExpandCollapse",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "Musik (angeheftet)",
+                      "isReadOnly": false,
+                      "expandCollapseState": "LeafNode",
+                      "isSelected": false,
+                      "omittedChildren": 0,
+                      "children": []
+                    },
+                    {
+                      "controlType": "TreeItem",
+                      "name": "Videos (angeheftet)",
+                      "frameworkId": "Win32",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Value",
+                        "SelectionItem",
+                        "ExpandCollapse",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "Videos (angeheftet)",
+                      "isReadOnly": false,
+                      "expandCollapseState": "LeafNode",
+                      "isSelected": false,
+                      "omittedChildren": 0,
+                      "children": []
+                    },
+                    {
+                      "controlType": "TreeItem",
+                      "name": "Ende des Schnellzugriffs - files",
+                      "frameworkId": "Win32",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Value",
+                        "SelectionItem",
+                        "ExpandCollapse",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "Ende des Schnellzugriffs - files",
+                      "isReadOnly": false,
+                      "expandCollapseState": "LeafNode",
+                      "isSelected": false,
+                      "omittedChildren": 0,
+                      "children": []
+                    },
+                    {
+                      "controlType": "TreeItem",
+                      "name": "Dieser PC",
+                      "frameworkId": "Win32",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Value",
+                        "SelectionItem",
+                        "ExpandCollapse",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "Dieser PC",
+                      "isReadOnly": false,
+                      "expandCollapseState": "Collapsed",
+                      "isSelected": true,
+                      "omittedChildren": 0,
+                      "children": []
+                    },
+                    {
+                      "controlType": "TreeItem",
+                      "name": "CD-Laufwerk (D:) VirtualBox Guest Additions",
+                      "frameworkId": "Win32",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Value",
+                        "SelectionItem",
+                        "ExpandCollapse",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "CD-Laufwerk (D:) VirtualBox Guest Additions",
+                      "isReadOnly": false,
+                      "expandCollapseState": "Collapsed",
+                      "isSelected": false,
+                      "omittedChildren": 0,
+                      "children": []
+                    },
+                    {
+                      "controlType": "TreeItem",
+                      "name": "Netzwerk",
+                      "frameworkId": "Win32",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Value",
+                        "SelectionItem",
+                        "ExpandCollapse",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "Netzwerk",
+                      "isReadOnly": false,
+                      "expandCollapseState": "Collapsed",
+                      "isSelected": false,
+                      "omittedChildren": 0,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "controlType": "Pane",
+          "name": "Shellordneransicht",
+          "automationId": "listview",
+          "className": "DUIListView",
+          "frameworkId": "DirectUI",
+          "nativeWindowHandle": 2556792,
+          "isEnabled": true,
+          "isOffscreen": false,
+          "patterns": [
+            "LegacyIAccessible"
+          ],
+          "omittedChildren": 0,
+          "children": [
+            {
+              "controlType": "List",
+              "name": "Elementansicht",
+              "className": "UIItemsView",
+              "frameworkId": "DirectUI",
+              "nativeWindowHandle": 2425614,
+              "isEnabled": true,
+              "isOffscreen": false,
+              "patterns": [
+                "Value",
+                "Selection",
+                "LegacyIAccessible"
+              ],
+              "value": "",
+              "isReadOnly": true,
+              "omittedChildren": 2,
+              "children": [
+                {
+                  "controlType": "ScrollBar",
+                  "name": "Horizontal",
+                  "automationId": "HorizontalScrollBar",
+                  "className": "LineHScrollBar",
+                  "frameworkId": "DirectUI",
+                  "nativeWindowHandle": 1114664,
+                  "isEnabled": true,
+                  "isOffscreen": false,
+                  "patterns": [
+                    "LegacyIAccessible"
+                  ],
+                  "omittedChildren": 0,
+                  "children": []
+                },
+                {
+                  "controlType": "Header",
+                  "name": "Kopfzeile",
+                  "className": "UIViewHeader",
+                  "frameworkId": "DirectUI",
+                  "nativeWindowHandle": 0,
+                  "isEnabled": true,
+                  "isOffscreen": false,
+                  "patterns": [
+                    "Value",
+                    "LegacyIAccessible"
+                  ],
+                  "value": "",
+                  "isReadOnly": true,
+                  "omittedChildren": 0,
+                  "children": [
+                    {
+                      "controlType": "SplitButton",
+                      "name": "Name",
+                      "automationId": "System.ItemNameDisplay",
+                      "className": "UIColumnHeader",
+                      "frameworkId": "DirectUI",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Invoke",
+                        "Value",
+                        "ExpandCollapse",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "",
+                      "isReadOnly": true,
+                      "expandCollapseState": "Collapsed",
+                      "omittedChildren": 0,
+                      "children": [
+                        {
+                          "controlType": "Button",
+                          "name": "Filterdropdown",
+                          "automationId": "DropDown",
+                          "className": "Button",
+                          "frameworkId": "DirectUI",
+                          "nativeWindowHandle": 0,
+                          "isEnabled": true,
+                          "isOffscreen": false,
+                          "patterns": [
+                            "Invoke",
+                            "Value",
+                            "LegacyIAccessible"
+                          ],
+                          "value": "",
+                          "isReadOnly": true,
+                          "omittedChildren": 0,
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "controlType": "SplitButton",
+                      "name": "Änderungsdatum",
+                      "automationId": "System.DateModified",
+                      "className": "UIColumnHeader",
+                      "frameworkId": "DirectUI",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Invoke",
+                        "Value",
+                        "ExpandCollapse",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "",
+                      "isReadOnly": true,
+                      "expandCollapseState": "Collapsed",
+                      "omittedChildren": 0,
+                      "children": [
+                        {
+                          "controlType": "Button",
+                          "name": "Filterdropdown",
+                          "automationId": "DropDown",
+                          "className": "Button",
+                          "frameworkId": "DirectUI",
+                          "nativeWindowHandle": 0,
+                          "isEnabled": true,
+                          "isOffscreen": false,
+                          "patterns": [
+                            "Invoke",
+                            "Value",
+                            "LegacyIAccessible"
+                          ],
+                          "value": "",
+                          "isReadOnly": true,
+                          "omittedChildren": 0,
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "controlType": "SplitButton",
+                      "name": "Typ",
+                      "automationId": "System.ItemTypeText",
+                      "className": "UIColumnHeader",
+                      "frameworkId": "DirectUI",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Invoke",
+                        "Value",
+                        "ExpandCollapse",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "",
+                      "isReadOnly": true,
+                      "expandCollapseState": "Collapsed",
+                      "omittedChildren": 0,
+                      "children": [
+                        {
+                          "controlType": "Button",
+                          "name": "Filterdropdown",
+                          "automationId": "DropDown",
+                          "className": "Button",
+                          "frameworkId": "DirectUI",
+                          "nativeWindowHandle": 0,
+                          "isEnabled": true,
+                          "isOffscreen": false,
+                          "patterns": [
+                            "Invoke",
+                            "Value",
+                            "LegacyIAccessible"
+                          ],
+                          "value": "",
+                          "isReadOnly": true,
+                          "omittedChildren": 0,
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "controlType": "SplitButton",
+                      "name": "Größe",
+                      "automationId": "System.Size",
+                      "className": "UIColumnHeader",
+                      "frameworkId": "DirectUI",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Invoke",
+                        "Value",
+                        "ExpandCollapse",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "",
+                      "isReadOnly": true,
+                      "expandCollapseState": "Collapsed",
+                      "omittedChildren": 0,
+                      "children": [
+                        {
+                          "controlType": "Button",
+                          "name": "Filterdropdown",
+                          "automationId": "DropDown",
+                          "className": "Button",
+                          "frameworkId": "DirectUI",
+                          "nativeWindowHandle": 0,
+                          "isEnabled": true,
+                          "isOffscreen": true,
+                          "patterns": [
+                            "Invoke",
+                            "Value",
+                            "LegacyIAccessible"
+                          ],
+                          "value": "",
+                          "isReadOnly": true,
+                          "omittedChildren": 0,
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "controlType": "ListItem",
+                  "name": "sub folder",
+                  "automationId": "0",
+                  "className": "UIItem",
+                  "frameworkId": "DirectUI",
+                  "nativeWindowHandle": 0,
+                  "isEnabled": true,
+                  "isOffscreen": false,
+                  "patterns": [
+                    "Invoke",
+                    "Value",
+                    "SelectionItem",
+                    "LegacyIAccessible"
+                  ],
+                  "value": "sub folder",
+                  "isReadOnly": false,
+                  "isSelected": false,
+                  "omittedChildren": 0,
+                  "children": [
+                    {
+                      "controlType": "Edit",
+                      "name": "Name",
+                      "automationId": "System.ItemNameDisplay",
+                      "className": "UIProperty",
+                      "frameworkId": "DirectUI",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Value",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "sub folder",
+                      "isReadOnly": false,
+                      "omittedChildren": 0,
+                      "children": []
+                    },
+                    {
+                      "controlType": "Edit",
+                      "name": "Änderungsdatum",
+                      "automationId": "System.DateModified",
+                      "className": "UIProperty",
+                      "frameworkId": "DirectUI",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Value",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "‎10/‎2/‎2026 ‏‎12:15 PM",
+                      "isReadOnly": true,
+                      "omittedChildren": 0,
+                      "children": []
+                    },
+                    {
+                      "controlType": "Edit",
+                      "name": "Typ",
+                      "automationId": "System.ItemTypeText",
+                      "className": "UIProperty",
+                      "frameworkId": "DirectUI",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Value",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "Dateiordner",
+                      "isReadOnly": true,
+                      "omittedChildren": 0,
+                      "children": []
+                    },
+                    {
+                      "controlType": "Edit",
+                      "name": "Größe",
+                      "automationId": "System.Size",
+                      "className": "UIProperty",
+                      "frameworkId": "DirectUI",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Value",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "",
+                      "isReadOnly": true,
+                      "omittedChildren": 0,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "controlType": "Tree",
+          "name": "Anwendungssteuerelemente",
+          "automationId": "AppControlsModuleInner",
+          "className": "AppControlsModuleInner",
+          "frameworkId": "DirectUI",
+          "nativeWindowHandle": 0,
+          "isEnabled": true,
+          "isOffscreen": true,
+          "patterns": [
+            "Value",
+            "LegacyIAccessible"
+          ],
+          "value": "",
+          "isReadOnly": true,
+          "omittedChildren": 0,
+          "children": []
+        }
+      ]
+    },
+    {
+      "controlType": "Text",
+      "name": "Dateiname:",
+      "automationId": "1090",
+      "className": "Static",
+      "frameworkId": "Win32",
+      "nativeWindowHandle": 1573672,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "ComboBox",
+      "name": "Dateiname:",
+      "automationId": "1148",
+      "className": "ComboBox",
+      "frameworkId": "Win32",
+      "nativeWindowHandle": 1769642,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Value",
+        "ExpandCollapse",
+        "LegacyIAccessible"
+      ],
+      "value": "",
+      "isReadOnly": false,
+      "expandCollapseState": "Collapsed",
+      "omittedChildren": 0,
+      "children": [
+        {
+          "controlType": "Edit",
+          "name": "Dateiname:",
+          "automationId": "1148",
+          "className": "Edit",
+          "frameworkId": "Win32",
+          "nativeWindowHandle": 1966286,
+          "isEnabled": true,
+          "isOffscreen": false,
+          "patterns": [
+            "Value",
+            "Text",
+            "LegacyIAccessible"
+          ],
+          "value": "",
+          "isReadOnly": false,
+          "omittedChildren": 0,
+          "children": []
+        },
+        {
+          "controlType": "Button",
+          "name": "Öffnen",
+          "automationId": "DropDown",
+          "nativeWindowHandle": 0,
+          "isEnabled": true,
+          "isOffscreen": false,
+          "patterns": [
+            "Invoke",
+            "LegacyIAccessible"
+          ],
+          "omittedChildren": 0,
+          "children": []
+        }
+      ]
+    },
+    {
+      "controlType": "ComboBox",
+      "name": "Dateityp:",
+      "automationId": "1136",
+      "className": "ComboBox",
+      "frameworkId": "Win32",
+      "nativeWindowHandle": 393914,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Value",
+        "ExpandCollapse",
+        "LegacyIAccessible"
+      ],
+      "value": "Text files (*.txt)",
+      "isReadOnly": false,
+      "expandCollapseState": "Collapsed",
+      "omittedChildren": 0,
+      "children": [
+        {
+          "controlType": "Text",
+          "name": "Dateityp:",
+          "nativeWindowHandle": 0,
+          "isEnabled": true,
+          "isOffscreen": true,
+          "patterns": [
+            "Value",
+            "LegacyIAccessible"
+          ],
+          "value": "Text files (*.txt)",
+          "isReadOnly": false,
+          "omittedChildren": 0,
+          "children": []
+        },
+        {
+          "controlType": "Button",
+          "name": "Öffnen",
+          "automationId": "DropDown",
+          "nativeWindowHandle": 0,
+          "isEnabled": true,
+          "isOffscreen": false,
+          "patterns": [
+            "Invoke",
+            "LegacyIAccessible"
+          ],
+          "omittedChildren": 0,
+          "children": []
+        }
+      ]
+    },
+    {
+      "controlType": "Button",
+      "name": "Öffnen",
+      "automationId": "1",
+      "className": "Button",
+      "frameworkId": "Win32",
+      "nativeWindowHandle": 2360034,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Invoke",
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "Button",
+      "name": "Abbrechen",
+      "automationId": "2",
+      "className": "Button",
+      "frameworkId": "Win32",
+      "nativeWindowHandle": 2097854,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Invoke",
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "Thumb",
+      "className": "ScrollBar",
+      "frameworkId": "Win32",
+      "nativeWindowHandle": 2228620,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "Pane",
+      "automationId": "40965",
+      "className": "ReBarWindow32",
+      "frameworkId": "Win32",
+      "nativeWindowHandle": 1442474,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": [
+        {
+          "controlType": "Pane",
+          "className": "TravelBand",
+          "frameworkId": "Win32",
+          "nativeWindowHandle": 1966908,
+          "isEnabled": true,
+          "isOffscreen": false,
+          "patterns": [
+            "LegacyIAccessible"
+          ],
+          "omittedChildren": 0,
+          "children": [
+            {
+              "controlType": "ToolBar",
+              "name": "Navigationsschaltflächen",
+              "className": "ToolbarWindow32",
+              "frameworkId": "Win32",
+              "nativeWindowHandle": 2032340,
+              "isEnabled": true,
+              "isOffscreen": false,
+              "patterns": [
+                "LegacyIAccessible"
+              ],
+              "omittedChildren": 0,
+              "children": [
+                {
+                  "controlType": "Button",
+                  "name": "Zurück (Alt + Pfeil nach links)",
+                  "nativeWindowHandle": 0,
+                  "isEnabled": false,
+                  "isOffscreen": false,
+                  "patterns": [
+                    "Invoke",
+                    "LegacyIAccessible"
+                  ],
+                  "omittedChildren": 0,
+                  "children": []
+                },
+                {
+                  "controlType": "Button",
+                  "name": "Vorwärts (Alt + Pfeil nach rechts)",
+                  "nativeWindowHandle": 0,
+                  "isEnabled": false,
+                  "isOffscreen": false,
+                  "patterns": [
+                    "Invoke",
+                    "LegacyIAccessible"
+                  ],
+                  "omittedChildren": 0,
+                  "children": []
+                },
+                {
+                  "controlType": "Button",
+                  "name": "Zuletzt verwendete Speicherorte",
+                  "nativeWindowHandle": 0,
+                  "isEnabled": false,
+                  "isOffscreen": false,
+                  "patterns": [
+                    "Invoke",
+                    "LegacyIAccessible"
+                  ],
+                  "omittedChildren": 0,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "controlType": "Pane",
+          "className": "UpBand",
+          "frameworkId": "Win32",
+          "nativeWindowHandle": 2228634,
+          "isEnabled": true,
+          "isOffscreen": false,
+          "patterns": [
+            "LegacyIAccessible"
+          ],
+          "omittedChildren": 0,
+          "children": [
+            {
+              "controlType": "ToolBar",
+              "name": "Aufwärts-Band",
+              "className": "ToolbarWindow32",
+              "frameworkId": "Win32",
+              "nativeWindowHandle": 2294608,
+              "isEnabled": true,
+              "isOffscreen": false,
+              "patterns": [
+                "LegacyIAccessible"
+              ],
+              "omittedChildren": 0,
+              "children": [
+                {
+                  "controlType": "Button",
+                  "name": "Hoch nach \"work\" (Alt + Pfeil nach oben)",
+                  "nativeWindowHandle": 0,
+                  "isEnabled": true,
+                  "isOffscreen": false,
+                  "patterns": [
+                    "Invoke",
+                    "LegacyIAccessible"
+                  ],
+                  "omittedChildren": 0,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "controlType": "Pane",
+          "automationId": "41477",
+          "className": "Address Band Root",
+          "frameworkId": "Win32",
+          "nativeWindowHandle": 2097884,
+          "isEnabled": true,
+          "isOffscreen": false,
+          "patterns": [
+            "LegacyIAccessible"
+          ],
+          "omittedChildren": 0,
+          "children": [
+            {
+              "controlType": "ProgressBar",
+              "name": "Wird geladen",
+              "className": "msctls_progress32",
+              "frameworkId": "Win32",
+              "nativeWindowHandle": 2228322,
+              "isEnabled": true,
+              "isOffscreen": false,
+              "patterns": [
+                "LegacyIAccessible"
+              ],
+              "omittedChildren": 0,
+              "children": [
+                {
+                  "controlType": "Pane",
+                  "className": "Breadcrumb Parent",
+                  "frameworkId": "Win32",
+                  "nativeWindowHandle": 2294522,
+                  "isEnabled": true,
+                  "isOffscreen": false,
+                  "patterns": [
+                    "LegacyIAccessible"
+                  ],
+                  "omittedChildren": 0,
+                  "children": [
+                    {
+                      "controlType": "ToolBar",
+                      "name": "Adresse: C:\\Users\\Public\\uia-e2e\\work\\files",
+                      "automationId": "1001",
+                      "className": "ToolbarWindow32",
+                      "frameworkId": "Win32",
+                      "nativeWindowHandle": 1703962,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "LegacyIAccessible"
+                      ],
+                      "omittedChildren": 0,
+                      "children": [
+                        {
+                          "controlType": "SplitButton",
+                          "name": "Alle Speicherorte",
+                          "nativeWindowHandle": 0,
+                          "isEnabled": true,
+                          "isOffscreen": false,
+                          "patterns": [
+                            "Invoke",
+                            "LegacyIAccessible"
+                          ],
+                          "omittedChildren": 0,
+                          "children": []
+                        },
+                        {
+                          "controlType": "SplitButton",
+                          "name": "‎uia-e2e",
+                          "nativeWindowHandle": 0,
+                          "isEnabled": true,
+                          "isOffscreen": false,
+                          "patterns": [
+                            "Invoke",
+                            "LegacyIAccessible"
+                          ],
+                          "omittedChildren": 0,
+                          "children": []
+                        },
+                        {
+                          "controlType": "SplitButton",
+                          "name": "‎work",
+                          "nativeWindowHandle": 0,
+                          "isEnabled": true,
+                          "isOffscreen": false,
+                          "patterns": [
+                            "Invoke",
+                            "LegacyIAccessible"
+                          ],
+                          "omittedChildren": 0,
+                          "children": []
+                        },
+                        {
+                          "controlType": "SplitButton",
+                          "name": "‎files",
+                          "nativeWindowHandle": 0,
+                          "isEnabled": true,
+                          "isOffscreen": false,
+                          "patterns": [
+                            "Invoke",
+                            "LegacyIAccessible"
+                          ],
+                          "omittedChildren": 0,
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "controlType": "ToolBar",
+                  "name": "Adressband",
+                  "className": "ToolbarWindow32",
+                  "frameworkId": "Win32",
+                  "nativeWindowHandle": 2360146,
+                  "isEnabled": true,
+                  "isOffscreen": false,
+                  "patterns": [
+                    "LegacyIAccessible"
+                  ],
+                  "omittedChildren": 0,
+                  "children": [
+                    {
+                      "controlType": "Button",
+                      "name": "Vorherige Speicherorte",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Invoke",
+                        "LegacyIAccessible"
+                      ],
+                      "omittedChildren": 0,
+                      "children": []
+                    },
+                    {
+                      "controlType": "Button",
+                      "name": "\"files\" aktualisieren (F5)",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Invoke",
+                        "LegacyIAccessible"
+                      ],
+                      "omittedChildren": 0,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "controlType": "Pane",
+          "className": "UniversalSearchBand",
+          "frameworkId": "Win32",
+          "nativeWindowHandle": 1639212,
+          "isEnabled": true,
+          "isOffscreen": false,
+          "patterns": [
+            "LegacyIAccessible"
+          ],
+          "omittedChildren": 0,
+          "children": [
+            {
+              "controlType": "Pane",
+              "className": "Search Box",
+              "frameworkId": "Win32",
+              "nativeWindowHandle": 1966834,
+              "isEnabled": true,
+              "isOffscreen": false,
+              "patterns": [
+                "LegacyIAccessible"
+              ],
+              "omittedChildren": 0,
+              "children": [
+                {
+                  "controlType": "Pane",
+                  "className": "SearchEditBoxWrapperClass",
+                  "frameworkId": "Win32",
+                  "nativeWindowHandle": 2425600,
+                  "isEnabled": true,
+                  "isOffscreen": false,
+                  "patterns": [
+                    "LegacyIAccessible"
+                  ],
+                  "omittedChildren": 0,
+                  "children": [
+                    {
+                      "controlType": "Edit",
+                      "name": "Suchfeld",
+                      "automationId": "SearchEditBox",
+                      "className": "SearchEditBox",
+                      "frameworkId": "DirectUI",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Value",
+                        "Text",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "",
+                      "isReadOnly": false,
+                      "omittedChildren": 0,
+                      "children": []
+                    },
+                    {
+                      "controlType": "Button",
+                      "name": "Suchen",
+                      "automationId": "SearchBoxSearchButton",
+                      "className": "Button",
+                      "frameworkId": "DirectUI",
+                      "nativeWindowHandle": 0,
+                      "isEnabled": true,
+                      "isOffscreen": false,
+                      "patterns": [
+                        "Invoke",
+                        "Value",
+                        "LegacyIAccessible"
+                      ],
+                      "value": "",
+                      "isReadOnly": true,
+                      "omittedChildren": 0,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "controlType": "TitleBar",
+      "automationId": "TitleBar",
+      "nativeWindowHandle": 0,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Value",
+        "LegacyIAccessible"
+      ],
+      "value": "Open test file",
+      "isReadOnly": false,
+      "omittedChildren": 0,
+      "children": []
+    }
+  ]
+}

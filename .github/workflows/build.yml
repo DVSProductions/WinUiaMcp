@@ -1,0 +1,29 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+# What runs here: the build, the unit and guard tests, and the scenario project's harness-only tests
+# (the fixture catalog and the known-gap table; they open no window).
+# What does NOT run here: the scenario suite itself. It starts the real server and fake apps in
+# every UI framework and needs an interactive desktop (and toolchains for the fixtures), which a
+# hosted runner does not give. Run it locally; see docs/Development.md.
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build the solution
+        run: dotnet build WinUiaMcp.slnx -c Release
+
+      - name: Unit and guard tests
+        run: dotnet test WinUiaMcp.Tests -c Release
+
+      - name: Scenario harness tests (no desktop needed)
+        run: WinUiaMcp.Scenarios\bin\Release\net10.0-windows\WinUiaMcp.Scenarios.exe -noLogo -class WinUiaMcp.Scenarios.KnownGapsTests -class WinUiaMcp.Scenarios.HarnessTests

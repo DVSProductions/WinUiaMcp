@@ -1,0 +1,10 @@
+[
+  { "id": "wpf-rich-text-no-value", "scenario": "controls-text", "step": "set rich text",
+    "why": "WPF's RichTextBox offers UIA a Text pattern only, which reads but cannot write; it has no Value pattern (LegacyIAccessible SetValue: not implemented, measured) and no window of its own for edit messages. Only typing reaches it." },
+  { "id": "wpf-rich-text-no-value", "scenario": "controls-text", "step": "app has the rich text",
+    "why": "Follows from 'set rich text': nothing reached the rich text box." },
+  { "id": "wpf-list-view-rows-are-data-items", "scenario": "controls-lists", "step": "tick a row's check box",
+    "why": "The step looks for control_type ListItem: a WPF ListView in details mode (GridView) shows its rows as DataItem, and a row has no check box of its own (WPF list views have none): the check box is a CheckBox in the row's first cell. Measured: find_elements name='Camera 002' gives DataItem 'Camera 002' (SelectionItem) and its Text." },
+  { "id": "wpf-list-view-rows-are-data-items", "scenario": "controls-lists", "step": "app has it ticked",
+    "why": "Follows from 'tick a row's check box'." }
+]

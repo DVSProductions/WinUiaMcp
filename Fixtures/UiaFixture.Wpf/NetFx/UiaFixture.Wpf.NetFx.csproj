@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The WPF fixture on .NET Framework 4.8, 32-bit. Same source as Net10/. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- The color and font dialogs are the common dialogs WinForms wraps. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>UiaFixture.Wpf.NetFx</AssemblyName>
+    <RootNamespace>UiaFixture.Wpf</RootNamespace>
+    <DefineConstants>$(DefineConstants);WPF_NETFX</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\src\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The target states minimized, cloaked and on another desktop (shared with the other C# fixtures). -->
+    <Compile Include="..\..\Shared\TargetState.cs" Link="TargetState.cs" />
+    <Compile Include="..\..\Shared\ActivationTrace.cs" Link="ActivationTrace.cs" />
+  </ItemGroup>
+</Project>

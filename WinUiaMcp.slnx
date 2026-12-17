@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/Fixtures/">
+    <Project Path="Fixtures/UiaFixture.Net/UiaFixture.Net.csproj" />
+    <Project Path="Fixtures/UiaFixture.NetFx/UiaFixture.NetFx.csproj" />
+    <Project Path="Fixtures/UiaFixture.NetFx45/UiaFixture.NetFx45.csproj" />
+  </Folder>
+  <Project Path="WinUiaMcp.E2E/WinUiaMcp.E2E.csproj" />
+  <Project Path="WinUiaMcp.Scenarios/WinUiaMcp.Scenarios.csproj" />
+  <Project Path="WinUiaMcp.Scenarios.Launcher/WinUiaMcp.Scenarios.Launcher.csproj" />
+  <Project Path="WinUiaMcp.TestApp/WinUiaMcp.TestApp.csproj" />
+  <Project Path="WinUiaMcp.Tests/WinUiaMcp.Tests.csproj" />
+  <Project Path="WinUiaMcp/WinUiaMcp.csproj" />
+</Solution>

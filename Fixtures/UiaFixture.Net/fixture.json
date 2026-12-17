@@ -1,0 +1,9 @@
+{
+  "key": "net10-x64",
+  "title": "WinForms on .NET 10, 64-bit",
+  "command": "bin/{Configuration}/net10.0-windows/UiaFixture.Net.exe",
+  "scenarios": ["settings", "big", "huge", "controls"],
+  "options": ["--tabs", "--per-tab", "--auto-open", "--busy", "--slow-ms", "--hang-ms", "--throw", "--cycle", "--churn-ms", "--items", "--minimized", "--cloaked", "--desktop"],
+  "order": 12,
+  "build": "dotnet build WinUiaMcp.slnx -c Release"
+}

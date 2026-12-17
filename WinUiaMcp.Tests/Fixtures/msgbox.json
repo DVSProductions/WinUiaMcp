@@ -1,0 +1,109 @@
+{
+  "controlType": "Window",
+  "name": "UIA TestApp",
+  "className": "#32770",
+  "frameworkId": "Win32",
+  "nativeWindowHandle": 3146598,
+  "isEnabled": true,
+  "isOffscreen": false,
+  "patterns": [
+    "Window",
+    "LegacyIAccessible"
+  ],
+  "isModal": true,
+  "omittedChildren": 0,
+  "children": [
+    {
+      "controlType": "Button",
+      "name": "Ja",
+      "automationId": "6",
+      "className": "Button",
+      "frameworkId": "Win32",
+      "nativeWindowHandle": 3015482,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Invoke",
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "Button",
+      "name": "Nein",
+      "automationId": "7",
+      "className": "Button",
+      "frameworkId": "Win32",
+      "nativeWindowHandle": 3081050,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Invoke",
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "Button",
+      "name": "Abbrechen",
+      "automationId": "2",
+      "className": "Button",
+      "frameworkId": "Win32",
+      "nativeWindowHandle": 2949898,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Invoke",
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "Image",
+      "automationId": "20",
+      "className": "Static",
+      "frameworkId": "Win32",
+      "nativeWindowHandle": 3015404,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "Text",
+      "name": "Save changes to the layout before closing?",
+      "automationId": "65535",
+      "className": "Static",
+      "frameworkId": "Win32",
+      "nativeWindowHandle": 2425444,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "TitleBar",
+      "automationId": "TitleBar",
+      "nativeWindowHandle": 0,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Value",
+        "LegacyIAccessible"
+      ],
+      "value": "UIA TestApp",
+      "isReadOnly": false,
+      "omittedChildren": 0,
+      "children": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  { "id": "no-system-message-box", "scenario": "controls-windows", "step": "answer No",
+    "why": "Swing has no system message box: JOptionPane is a Swing dialog (SunAwtDialog), with no Win32 button ids such as 7 for No." },
+  { "id": "no-system-message-box", "scenario": "controls-windows", "step": "app has the answer",
+    "why": "Follows from the step before: the Swing question dialog cannot be answered as a system message box." },
+  { "id": "no-system-color-dialog", "scenario": "controls-windows", "step": "set red",
+    "why": "Swing has no system color dialog: JColorChooser is a Swing dialog without the Win32 color fields 706, 707, 708 and the OK button 1 that the step names." },
+  { "id": "no-system-color-dialog", "scenario": "controls-windows", "step": "set green",
+    "why": "Swing has no system color dialog (no Win32 field 707)." },
+  { "id": "no-system-color-dialog", "scenario": "controls-windows", "step": "set blue",
+    "why": "Swing has no system color dialog (no Win32 field 708)." },
+  { "id": "no-system-color-dialog", "scenario": "controls-windows", "step": "press OK",
+    "why": "Swing has no system color dialog (no Win32 OK button 1)." },
+  { "id": "no-system-color-dialog", "scenario": "controls-windows", "step": "app has the color",
+    "why": "Follows from the steps before: the Swing color chooser has none of the Win32 fields they set." }
+]

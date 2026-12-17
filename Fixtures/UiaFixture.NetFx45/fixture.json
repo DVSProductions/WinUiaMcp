@@ -1,0 +1,9 @@
+{
+  "key": "netfx45-x86",
+  "title": "WinForms built for .NET Framework 4.5, 32-bit (keeps the legacy accessibility of WinForms)",
+  "command": "bin/{Configuration}/net45/UiaFixture.NetFx45.exe",
+  "scenarios": ["settings", "big", "huge", "controls"],
+  "options": ["--tabs", "--per-tab", "--auto-open", "--busy", "--slow-ms", "--hang-ms", "--throw", "--cycle", "--churn-ms", "--items", "--minimized", "--cloaked", "--desktop"],
+  "order": 11,
+  "build": "dotnet build WinUiaMcp.slnx -c Release"
+}

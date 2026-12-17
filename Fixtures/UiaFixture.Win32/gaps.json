@@ -1,0 +1,22 @@
+[
+  { "id": "win32-no-masked-box", "scenario": "controls-text", "step": "set a masked date",
+    "why": "Win32 has no masked edit control; the fixture leaves the row out (the step that checks the app's log is a known gap of every framework)." },
+  { "id": "win32-no-property-grid", "scenario": "controls-properties", "step": "set a text property",
+    "why": "Win32 has no property grid; the Properties page holds only a note." },
+  { "id": "win32-no-property-grid", "scenario": "controls-properties", "step": "set a number property",
+    "why": "Win32 has no property grid; the Properties page holds only a note." },
+  { "id": "win32-no-property-grid", "scenario": "controls-properties", "step": "set a choice property",
+    "why": "Win32 has no property grid; the Properties page holds only a note." },
+  { "id": "win32-no-property-grid", "scenario": "controls-properties", "step": "set a yes/no property",
+    "why": "Win32 has no property grid; the Properties page holds only a note." },
+  { "id": "win32-no-property-grid", "scenario": "controls-properties", "step": "app has the name",
+    "why": "Follows from the set steps: Win32 has no property grid." },
+  { "id": "win32-no-property-grid", "scenario": "controls-properties", "step": "app has the emissivity",
+    "why": "Follows from the set steps: Win32 has no property grid." },
+  { "id": "win32-no-property-grid", "scenario": "controls-properties", "step": "app has the mode",
+    "why": "Follows from the set steps: Win32 has no property grid." },
+  { "id": "win32-no-property-grid", "scenario": "controls-properties", "step": "app has it off",
+    "why": "Follows from the set steps: Win32 has no property grid." },
+  { "id": "win32-no-masked-box", "scenario": "controls-text", "step": "app has the masked date",
+    "why": "Follows from set a masked date: Win32 has no masked edit control." }
+]

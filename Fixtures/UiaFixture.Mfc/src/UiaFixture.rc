@@ -1,0 +1,53 @@
+#include "resource.h"
+#include "Ids.h"
+#include "afxres.h"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+// A page of the Configuration property sheet: its rows are made in OnInitDialog.
+IDD_CONFIG_PAGE DIALOGEX 0, 0, 440, 260
+STYLE DS_SETFONT | WS_CHILD | WS_DISABLED | WS_CAPTION
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+END
+
+IDD_TIMER_EVENT DIALOGEX 0, 0, 260, 140
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "New timer event"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+END
+
+IDD_OPEN_PROJECT DIALOGEX 0, 0, 190, 70
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Open project"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+END
+
+IDD_TOOL_WINDOW DIALOGEX 0, 0, 180, 70
+STYLE DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Tool window"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+END
+
+// Command strings as an MFC app has them ("status bar prompt\ntool tip"): the feature pack names a
+// tool bar button for accessibility from its tool tip when the button has no text of its own.
+STRINGTABLE
+BEGIN
+    ID_STATUS_PROGRESS "                    "
+    ID_CONFIG "Open the configuration\nConfiguration"
+    ID_TOOL_REFRESH "Refresh the view\nRefresh"
+    ID_TOOL_PIN "Pin the view\nPin"
+    ID_TOOL_RECORD "Start a recording\nRecord"
+    ID_TOOL_PALETTE "Choose the color palette\nPalette"
+    ID_TOOL_SEARCH "Search the cameras\nSearch"
+END
+
+// Static MFC needs its own resources in the program: the standard ones and the feature pack's
+// (tool bar, menu bar and visual manager strings and images).
+#ifndef _AFXDLL
+#include "afxres.rc"
+#include "afxribbon.rc"
+#endif

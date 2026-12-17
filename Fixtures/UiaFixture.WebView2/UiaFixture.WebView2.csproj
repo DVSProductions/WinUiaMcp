@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The fixture app as a web UI: a small WinForms host whose windows are filled by WebView2 (Chromium),
+    loading the pages under web/. UIA sees Chromium's accessibility tree, as in Electron and other
+    WebView2 apps. Built on its own: dotnet build Fixtures/UiaFixture.WebView2 -c Release
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>UiaFixture.WebView2</AssemblyName>
+    <RootNamespace>UiaFixture</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <!-- The package also carries its WPF control, built against another WindowsBase; this app uses the WinForms one. -->
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3277</MSBuildWarningsAsMessages>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="web\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The target states minimized, cloaked and on another desktop (shared with the other C# fixtures). -->
+    <Compile Include="..\Shared\TargetState.cs" Link="TargetState.cs" />
+    <Compile Include="..\Shared\ActivationTrace.cs" Link="ActivationTrace.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+{
+  "key": "webview2",
+  "title": "Web UI in WebView2 (Chromium), WinForms host on .NET 10, 64-bit",
+  "command": "bin/{Configuration}/net10.0-windows/UiaFixture.WebView2.exe",
+  "args": [],
+  "scenarios": ["settings", "big", "huge", "controls"],
+  "options": ["--tabs", "--per-tab", "--auto-open", "--busy", "--churn-ms", "--items", "--minimized", "--cloaked", "--desktop"],
+  "ids": {},
+  "order": 50,
+  "build": "dotnet build Fixtures/UiaFixture.WebView2 -c Release"
+}

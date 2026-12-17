@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UIA Fixture: settings</title>
+<link rel="stylesheet" href="fixture.css">
+<script src="fixture.js"></script>
+</head>
+<body>
+<div class="toolbar" role="toolbar" id="mainToolbar" aria-label="Main tool bar">
+  <button id="configButton">Configuration</button>
+</div>
+<div class="page" id="mainPage">
+  <div class="row">
+    <button id="openSettings" style="width:160px">Open settings</button>
+    <button id="openSettingsLater" style="width:160px">Open settings later</button>
+    <button id="freezeButton" style="width:160px">Freeze UI 15 s</button>
+  </div>
+  <div class="row"><output id="statusLabel">Ready</output></div>
+  <div class="row" id="faults"></div>
+</div>
+<script>
+'use strict';
+document.title = 'UIA Fixture: settings (' + Fx.key + ')';
+// The Configuration dialog is a second window of the host (modal, owned): the page asks for it.
+const openSettings = how => Fx.send({ t: 'open-settings', how });
+document.getElementById('configButton').addEventListener('click', () => openSettings('toolbar'));
+document.getElementById('openSettings').addEventListener('click', () => openSettings('button'));
+document.getElementById('openSettingsLater').addEventListener('click', () => setTimeout(() => openSettings('later'), 300));
+document.getElementById('freezeButton').addEventListener('click', () => {
+  // The host logs freeze-start, blocks its UI thread 15 s and logs freeze-end; the page blocks its
+  // main thread for the same 15 s.
+  Fx.send({ t: 'freeze' });
+  const end = performance.now() + 15000;
+  while (performance.now() < end) { /* frozen */ }
+});
+Fx.on('status', m => { document.getElementById('statusLabel').textContent = m.text; });
+Fx.faultControls(document.getElementById('faults'));
+Fx.ready();
+</script>
+</body>
+</html>

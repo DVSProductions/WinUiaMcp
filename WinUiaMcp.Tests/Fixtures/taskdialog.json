@@ -1,0 +1,116 @@
+{
+  "controlType": "Window",
+  "name": "UIA TestApp",
+  "className": "#32770",
+  "frameworkId": "Win32",
+  "nativeWindowHandle": 3277670,
+  "isEnabled": true,
+  "isOffscreen": false,
+  "patterns": [
+    "Window",
+    "LegacyIAccessible"
+  ],
+  "isModal": true,
+  "omittedChildren": 0,
+  "children": [
+    {
+      "controlType": "Text",
+      "name": "The camera disconnected.",
+      "automationId": "MainInstruction",
+      "className": "Element",
+      "frameworkId": "DirectUI",
+      "nativeWindowHandle": 0,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Value",
+        "LegacyIAccessible"
+      ],
+      "value": "",
+      "isReadOnly": true,
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "Text",
+      "name": "Reconnect now or keep working offline.",
+      "automationId": "ContentText",
+      "className": "Element",
+      "frameworkId": "DirectUI",
+      "nativeWindowHandle": 0,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Value",
+        "LegacyIAccessible"
+      ],
+      "value": "",
+      "isReadOnly": true,
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "Button",
+      "name": "Reconnect",
+      "automationId": "CommandButton_100",
+      "className": "CCPushButton",
+      "frameworkId": "DirectUI",
+      "nativeWindowHandle": 2818788,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Invoke",
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "Button",
+      "name": "Work offline",
+      "automationId": "CommandButton_101",
+      "className": "CCPushButton",
+      "frameworkId": "DirectUI",
+      "nativeWindowHandle": 2360174,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Invoke",
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "Button",
+      "name": "Abbrechen",
+      "automationId": "CommandButton_2",
+      "className": "CCPushButton",
+      "frameworkId": "DirectUI",
+      "nativeWindowHandle": 2687808,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Invoke",
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "TitleBar",
+      "automationId": "TitleBar",
+      "nativeWindowHandle": 0,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Value",
+        "LegacyIAccessible"
+      ],
+      "value": "UIA TestApp",
+      "isReadOnly": false,
+      "omittedChildren": 0,
+      "children": []
+    }
+  ]
+}

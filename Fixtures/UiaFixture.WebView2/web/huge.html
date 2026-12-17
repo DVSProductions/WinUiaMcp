@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UIA Fixture: huge</title>
+<link rel="stylesheet" href="fixture.css">
+<script src="fixture.js"></script>
+<style>
+  #top { display: flex; gap: 10px; padding: 10px; height: 320px; flex: none; }
+  #hugeList { width: 220px; height: 300px; }
+  #hugeViewScroll { width: 360px; height: 300px; }
+  #deepTree { width: 370px; height: 300px; }
+  #buttonPanel { margin: 0 10px; height: 330px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 3px; padding: 3px; }
+  #buttonPanel button { width: 90px; height: 24px; padding: 0; }
+</style>
+</head>
+<body>
+<div id="top">
+  <select id="hugeList" size="20" aria-label="Huge list"></select>
+  <div class="scroll" id="hugeViewScroll">
+    <table id="hugeView" aria-label="Huge view">
+      <thead><tr><th style="width:100px">Row</th><th style="width:100px">Value</th><th style="width:100px">State</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <ul id="deepTree" role="tree" aria-label="Deep tree"></ul>
+</div>
+<div class="scroll" id="buttonPanel" role="group" aria-label="Button panel"></div>
+<div class="row" id="faults" style="padding:0 10px"></div>
+<script>
+'use strict';
+document.title = 'UIA Fixture: huge (' + Fx.key + ')';
+const el = Fx.el;
+const items = Fx.int('items', 10000);
+
+// A list of --items items.
+const list = document.getElementById('hugeList');
+const opts = document.createDocumentFragment();
+for (let i = 1; i <= items; i++) opts.append(el('option', { text: 'Item ' + Fx.pad(i, 5) }));
+list.append(opts);
+
+// A table of items/2 rows.
+const body = document.querySelector('#hugeView tbody');
+const rows = document.createDocumentFragment();
+for (let i = 1; i <= Math.floor(items / 2); i++)
+  rows.append(el('tr', {}, el('td', { text: 'Row ' + Fx.pad(i, 5) }), el('td', { text: String(i * 3) }), el('td', { text: i % 2 === 0 ? 'on' : 'off' })));
+body.append(rows);
+
+// A tree, fully expanded: a chain of 40 levels, then 200 top-level siblings. A click selects a node.
+const tree = document.getElementById('deepTree');
+let level = 1;
+function node(text, hasChildren) {
+  // aria-label: a parent's name from its content would take in every node below it (as VS Code's trees do).
+  const li = el('li', { role: 'treeitem', 'aria-label': text, 'aria-selected': 'false', 'aria-level': String(level) },
+    el('span', { class: 'node' }, el('span', { class: 'twisty', 'aria-hidden': 'true', text: hasChildren ? '▾' : '' }), text));
+  if (hasChildren) li.setAttribute('aria-expanded', 'true');
+  return li;
+}
+let parent = tree;
+for (let d = 1; d <= 40; d++) {
+  level = d;
+  const li = node('Level ' + Fx.pad(d), d < 40);
+  parent.append(li);
+  if (d < 40) {
+    const group = el('ul', { role: 'group' });
+    li.append(group);
+    parent = group;
+  }
+}
+level = 1;
+for (let s = 1; s <= 200; s++) tree.append(node('Sibling ' + Fx.pad(s, 3), false));
+tree.addEventListener('click', e => {
+  const item = e.target.closest('[role=treeitem]');
+  if (!item) return;
+  for (const sel of tree.querySelectorAll('[aria-selected=true]')) sel.setAttribute('aria-selected', 'false');
+  item.setAttribute('aria-selected', 'true');
+});
+
+// 1,500 buttons and the last one.
+const panel = document.getElementById('buttonPanel');
+const buttons = document.createDocumentFragment();
+for (let b = 1; b <= 1500; b++) buttons.append(el('button', { id: 'button' + Fx.pad(b, 4) }, 'Button ' + Fx.pad(b, 4)));
+buttons.append(el('button', { id: 'lastButton', onclick: () => Fx.log('last-button') }, 'Last button'));
+panel.append(buttons);
+
+Fx.faultControls(document.getElementById('faults'));
+Fx.ready();
+</script>
+</body>
+</html>

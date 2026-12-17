@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tool window</title>
+<link rel="stylesheet" href="fixture.css">
+<script src="fixture.js"></script>
+</head>
+<body>
+<!-- The "controls" window's non-modal tool window: a host window of its own (owned, not modal). -->
+<div class="page">
+  <input type="text" id="toolNote" aria-label="Note" style="width:270px">
+  <div class="buttons"><button id="toolClose" style="width:80px">Close</button></div>
+</div>
+<script>
+'use strict';
+const note = document.getElementById('toolNote');
+note.addEventListener('input', () => Fx.changed('toolNote', note.value));
+document.getElementById('toolClose').addEventListener('click', () => Fx.send({ t: 'close' }));
+Fx.ready();
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+{
+  "controlType": "Window",
+  "name": "Speichern unter bestätigen",
+  "className": "#32770",
+  "frameworkId": "Win32",
+  "nativeWindowHandle": 2360038,
+  "isEnabled": true,
+  "isOffscreen": false,
+  "patterns": [
+    "Window",
+    "LegacyIAccessible"
+  ],
+  "isModal": true,
+  "omittedChildren": 0,
+  "children": [
+    {
+      "controlType": "Image",
+      "name": "MainInstructionIcon",
+      "automationId": "MainIcon",
+      "className": "Element",
+      "frameworkId": "DirectUI",
+      "nativeWindowHandle": 0,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Value",
+        "LegacyIAccessible"
+      ],
+      "value": "",
+      "isReadOnly": true,
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "Text",
+      "name": "existing.txt ist bereits vorhanden.\r\nMöchten Sie sie ersetzen?",
+      "automationId": "ContentText",
+      "className": "Element",
+      "frameworkId": "DirectUI",
+      "nativeWindowHandle": 0,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Value",
+        "LegacyIAccessible"
+      ],
+      "value": "",
+      "isReadOnly": true,
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "Button",
+      "name": "Ja",
+      "automationId": "CommandButton_6",
+      "className": "CCPushButton",
+      "frameworkId": "DirectUI",
+      "nativeWindowHandle": 394038,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Invoke",
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "Button",
+      "name": "Nein",
+      "automationId": "CommandButton_7",
+      "className": "CCPushButton",
+      "frameworkId": "DirectUI",
+      "nativeWindowHandle": 525192,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Invoke",
+        "LegacyIAccessible"
+      ],
+      "omittedChildren": 0,
+      "children": []
+    },
+    {
+      "controlType": "TitleBar",
+      "automationId": "TitleBar",
+      "nativeWindowHandle": 0,
+      "isEnabled": true,
+      "isOffscreen": false,
+      "patterns": [
+        "Value",
+        "LegacyIAccessible"
+      ],
+      "value": "Speichern unter bestätigen",
+      "isReadOnly": false,
+      "omittedChildren": 0,
+      "children": []
+    }
+  ]
+}
