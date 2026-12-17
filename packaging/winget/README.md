@@ -4,8 +4,9 @@ A portable package: the release's single exe is the installer itself (`Installer
 architecture), winget puts it on the PATH and adds the command alias `winuiamcp`. Users install it with `winget install DVSProductions.WinUiaMcp`
 and then run `winuiamcp setup` to register it with their MCP clients.
 
-The three files in `template/` are a template in the multi-file manifest format (schema 1.6.0). The placeholders
-are valid values on purpose, so the template itself passes `winget validate template`:
+The three files in `template/` are a template in the multi-file manifest format (schema 1.28.0, what
+winget-pkgs asks for in 2026-12). The placeholders are valid values on purpose, so the template itself
+passes `winget validate template`, with one warning: the two placeholder hashes are the same.
 
 | Placeholder | Meaning |
 |---|---|
